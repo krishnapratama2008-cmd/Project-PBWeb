@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — Potato News</title>
+    <link rel="icon" type="image/jpeg" href="potato.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="berita.css">
+</head>
+
+<body>
+    <main class="login-container">
+        <section class="login-card">
+            <div class="login-header">
+                <img src="potato.jpg" alt="Logo Potato News" class="login-logo">
+                <div>
+                    <h2>Masuk ke Potato News</h2>
+                    <p class="login-subtitle">Akses ruang redaksi dan fitur pembaca</p>
+                </div>
+            </div>
+
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" placeholder="Masukkan username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Masukkan password" required>
+                </div>
+
+                <label class="checkbox-ingat">
+                    <input id="ingat-saya" name="ingatSaya" type="checkbox">
+                    <span>Ingat saya</span>
+                </label>
+
+                <button type="submit">Masuk</button>
+            </form>
+
+            <p id="pesan" role="alert"></p>
+            <p class="login-link-beranda"><a href="berita.html">← Lanjut melihat sebagai pengunjung</a></p>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        if (localStorage.getItem("tema") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        const tokenSebelumCek = ambilToken();
+        if (sudahLogin()) {
+            location.replace("berita.html");
+        } else if (tokenSebelumCek) {
+            document.querySelector("#pesan").textContent = "Sesi berakhir, silakan masuk lagi.";
+        }
+
+        const params = new URLSearchParams(location.search);
+        if (params.get("sesi") === "habis") {
+            document.querySelector("#pesan").textContent = "Sesi berakhir, silakan masuk lagi.";
+        }
+
+        document.querySelector("#form-login").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const pesanEl = document.querySelector("#pesan");
+            const tombol = e.target.querySelector("button[type='submit']");
+            const username = e.target.username.value.trim();
+            const password = e.target.password.value;
+            const ingatSaya = e.target.ingatSaya.checked;
+
+            tombol.disabled = true;
+            pesanEl.textContent = "Memproses...";
+
+            try {
+                await login(username, password, ingatSaya);
+                location.href = "berita.html";
+            } catch (err) {
+                pesanEl.textContent = err.message;
+                tombol.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

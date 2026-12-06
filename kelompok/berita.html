@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potato News — Jernih Melihat Berita</title>
+    <link rel="icon" type="image/jpeg" href="potato.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="berita.css">
+</head>
+<body>
+    <div class="topbar-edisi">
+        <span id="tanggal-edisi">EDISI HARIAN</span>
+        <span class="badge-live">● TERKINI</span>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a href="berita.html" class="brand-logo">
+                    <img src="potato.jpg" alt="Logo Potato News" class="brand-icon">
+                    <div>
+                        <h1>Potato News</h1>
+                        <p class="tagline">Jernih Melihat Berita</p>
+                    </div>
+                </a>
+                <p class="salam-bar"><salam-pengguna></salam-pengguna></p>
+            </div>
+
+            <div class="header-kanan">
+                <tombol-tema></tombol-tema>
+                <div class="header-auth" id="header-auth">
+                    <img id="foto-profil" src="" alt="Foto Profil Pengguna" style="display: none;">
+                    <div class="info-pengguna">
+                        <p id="sapaan">Pengunjung</p>
+                        <p id="email-profil" style="display: none;"></p>
+                        <p id="countdown-exp" style="display: none;"></p>
+                    </div>
+                    <button id="btn-logout" type="button" style="display: none;">Keluar</button>
+                    <a id="link-login" href="login.html" class="btn-login-header">Masuk</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="kanal-nav" aria-label="Kanal Berita">
+            <button type="button" class="kanal-btn aktif" data-kategori="Semua">Semua Berita</button>
+            <button type="button" class="kanal-btn" data-kategori="Nasional">Nasional</button>
+            <button type="button" class="kanal-btn" data-kategori="Teknologi">Teknologi</button>
+            <button type="button" class="kanal-btn" data-kategori="Ekonomi">Ekonomi</button>
+            <button type="button" class="kanal-btn" data-kategori="Gaya Hidup">Gaya Hidup</button>
+        </nav>
+    </header>
+
+    <main class="news-layout">
+        <div class="kolom-utama">
+            <section class="news-area" aria-label="Berita Utama">
+                <div class="section-head">
+                    <h2>Berita Pilihan Hari Ini</h2>
+                    <button type="button" id="btn-tambah" class="btn-primer">+ Terbitkan Berita</button>
+                </div>
+
+                <div id="area-tambah-artikel" style="display: none;">
+                    <form id="form-tambah-artikel" class="form-redaksi">
+                        <h3>Form Redaksi — Tambah Berita</h3>
+                        <input type="text" id="input-judul-artikel" placeholder="Judul berita yang ringkas dan jelas" required>
+                        <input type="text" id="input-kategori-artikel" placeholder="Kategori (contoh: Teknologi, Nasional, Ekonomi)">
+                        <input type="url" id="input-link-artikel" placeholder="URL sumber / tautan lengkap (https://...)">
+                        <textarea id="input-deskripsi-artikel" placeholder="Ringkasan berita / lead paragraf..." required></textarea>
+                        <div class="form-aksi">
+                            <button type="submit">Publikasikan</button>
+                            <button type="button" id="btn-batal-artikel" class="btn-sekunder">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="daftar-artikel"></div>
+            </section>
+
+            <section id="komentar" class="komentar-section" aria-label="Komentar Pembaca">
+                <div class="section-head">
+                    <h2>Kolom Opini &amp; Komentar Pembaca</h2>
+                    <button id="btn-hapus-semua" type="button" class="btn-hapus-semua">Hapus Semua</button>
+                </div>
+
+                <div id="error-pesan" class="error-box" style="display: none;"></div>
+
+                <form id="form-komentar">
+                    <input type="text" id="input-nama" placeholder="Nama Anda" required>
+                    <textarea id="input-pesan" placeholder="Tulis tanggapan Anda (minimal 5 karakter)..." required></textarea>
+                    <button type="submit">Kirim Komentar</button>
+                </form>
+
+                <ul id="daftar-komentar"></ul>
+            </section>
+        </div>
+
+        <aside class="kolom-samping" aria-label="Informasi Akun dan Pendaftaran">
+            <section id="pendaftaran" class="card-panel">
+                <h2>Langganan &amp; Akun Pembaca</h2>
+                <p class="sub-teks">Daftar untuk menyimpan preferensi bacaan dan bergabung dalam diskusi redaksi.</p>
+                <div id="notifikasi-daftar" class="notif-daftar" role="status" aria-live="polite" style="display: none;"></div>
+                <form id="form-daftar">
+                    <input type="text" id="username" placeholder="Username (min. 4 karakter)" required minlength="4">
+                    <span class="pesan-error" id="error-username"></span>
+
+                    <input type="email" id="email" placeholder="Alamat Email" required>
+                    <span class="pesan-error" id="error-email"></span>
+
+                    <input type="password" id="password" placeholder="Password (min. 8 karakter)" required minlength="8">
+                    <span class="pesan-error" id="error-password"></span>
+
+                    <input type="password" id="konfirmasi" placeholder="Konfirmasi Password" required>
+                    <span class="pesan-error" id="error-konfirmasi"></span>
+
+                    <button type="submit">Daftar Akun</button>
+                </form>
+            </section>
+
+            <section id="info-redaksi" class="card-panel">
+                <h2>Tentang Potato News</h2>
+                <p class="sub-teks">Portal berita independen berbasis Web Components dengan pemisahan hak akses Redaksi (Admin) dan Pembaca.</p>
+                <p class="sub-teks" style="margin-bottom: 0;">Kontak Redaksi: <strong>redaksi@potatonews.id</strong></p>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>Potato News</strong>
+                <p>Portal berita independen dengan penyajian ringkas, jelas, dan berimbang.</p>
+            </div>
+
+            <div class="footer-info">
+                <p class="footer-judul">Ikuti Redaksi</p>
+                <p>TikTok: <a href = "https://www.tiktok.com/" 
+                    target = "_blank" rel="noopener noreferrer">@potatonews.id</a></p>
+                <p>Instagram: <a href="https://www.instagram.com/" 
+                    target="_blank" rel="noopener noreferrer">@potatonews.id</a></p>
+            </div>
+        </div>
+
+        <p class="copyright">&copy; 2026 Potato News. Seluruh hak cipta dilindungi.</p>
+    </footer>
+
+    <div id="toast-notifikasi" class="toast-notifikasi" role="status" aria-live="polite"></div>
+
+    <script src="auth.js"></script>
+    <script src="komponen.js"></script>
+    <script src="komponenBerita.js"></script>
+</body>
+</html>
